@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "meta": {
+    "albumTitle": "",
+    "theme": "warm-linen"
+  },
+  "audio": {
+    "flipSfxPath": "assets/audio/page-flip.mp3",
+    "backgroundMusicPath": "assets/audio/background.mp3",
+    "useCustomFlipSfx": false
+  },
+  "pages": [
+    {
+      "id": "page-cover",
+      "template": "cover",
+      "style": "tactile",
+      "texts": {
+        "title": "2026",
+        "subtitle": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "DSC08196.JPG",
+          "posX": 56,
+          "posY": 14,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "polaroid",
+          "tape": "corners",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-inside-title",
+      "template": "inside-title",
+      "style": "clean",
+      "texts": {
+        "title": "",
+        "note": "",
+        "date": ""
+      },
+      "photos": []
+    },
+    {
+      "id": "page-03",
+      "template": "split-2-h",
+      "style": "tactile",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "1798725173626.jpeg",
+          "posX": 39,
+          "posY": 52,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": ""
+        },
+        {
+          "src": "DSC08283.JPG",
+          "posX": 35,
+          "posY": 0,
+          "zoom": 1.1,
+          "tilt": 0,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-04",
+      "template": "triptych-3",
+      "style": "tactile",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "DSC08260.JPG",
+          "posX": 56,
+          "posY": 69,
+          "zoom": 1.05,
+          "tilt": 0,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "IMG_20260717_174834.jpg",
+          "posX": 38,
+          "posY": 52,
+          "zoom": 1.15,
+          "tilt": 0,
+          "frame": "clean",
+          "tape": "corners",
+          "note": ""
+        },
+        {
+          "src": "DSC08275.JPG",
+          "posX": 58,
+          "posY": 34,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-05",
+      "template": "grid-2x2",
+      "style": "tactile",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "1798725173753.jpeg",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1.2,
+          "tilt": 0,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": "LCC Foodcourt"
+        },
+        {
+          "src": "1798725173770.jpeg",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": "Rakuzen"
+        },
+        {
+          "src": "1798725173681.jpeg",
+          "posX": 50,
+          "posY": 31,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": "Hotel Sentro"
+        },
+        {
+          "src": "IMG_7620.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1.1,
+          "tilt": 0,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": "Soccoro"
+        }
+      ]
+    },
+    {
+      "id": "page-06",
+      "template": "asym-left",
+      "style": "tactile",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "1798725173805.jpeg",
+          "posX": 25,
+          "posY": 54,
+          "zoom": 1,
+          "tilt": -1.2,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": ""
+        },
+        {
+          "src": "IMG_8125.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": 1.1,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "IMG_4130.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": -0.8,
+          "frame": "clean",
+          "tape": "corners",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-07",
+      "template": "asym-right",
+      "style": "tactile",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "IMG_6723.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": 0.9,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "IMG_7602.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": -1,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "IMG_8146.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": 1.2,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-08",
+      "template": "split-2-v",
+      "style": "clean",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "IMG_6761.JPG",
+          "posX": 52,
+          "posY": 36,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "IMG_4142.JPG",
+          "posX": 50,
+          "posY": 48,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-09",
+      "template": "split-2-h",
+      "style": "tactile",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "DSC08226.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "DSC08301.JPG",
+          "posX": 62,
+          "posY": 51,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-10",
+      "template": "grid-2x2",
+      "style": "tactile",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "IMG_8137.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": -1.2,
+          "frame": "polaroid",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "1798725173718.jpeg",
+          "posX": 55,
+          "posY": 66,
+          "zoom": 1,
+          "tilt": 1,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": ""
+        },
+        {
+          "src": "IMG_7734.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1.2,
+          "tilt": 0.8,
+          "frame": "polaroid",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "IMG_6719.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": -1,
+          "frame": "polaroid",
+          "tape": "corners",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-mybp3tef-kbg",
+      "template": "asym-left",
+      "style": "tactile",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "DSC08214.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": -1.2,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": ""
+        },
+        {
+          "src": "1798725173662.jpg",
+          "posX": 40,
+          "posY": 74,
+          "zoom": 1,
+          "tilt": 1.1,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "IMG_4468.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": -0.8,
+          "frame": "clean",
+          "tape": "corners",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-11",
+      "template": "asym-left",
+      "style": "clean",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "523b352e-28e1-4652-ab31-10aaad3b3aff.jpg",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "IMG_6735.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "IMG_6745.JPG",
+          "posX": 50,
+          "posY": 79,
+          "zoom": 1,
+          "tilt": 0,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-mybp43cu-nto",
+      "template": "asym-right",
+      "style": "tactile",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "IMG_8142.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": 0.9,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "IMG_6730.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": -1,
+          "frame": "clean",
+          "tape": "none",
+          "note": ""
+        },
+        {
+          "src": "DSC08244.JPG",
+          "posX": 92,
+          "posY": 52,
+          "zoom": 1,
+          "tilt": 1.2,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-closing-photo",
+      "template": "closing-photo",
+      "style": "tactile",
+      "texts": {
+        "caption": "",
+        "date": ""
+      },
+      "photos": [
+        {
+          "src": "IMG_6753.JPG",
+          "posX": 50,
+          "posY": 50,
+          "zoom": 1,
+          "tilt": -1.4,
+          "frame": "polaroid",
+          "tape": "top",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "page-closing-letter",
+      "template": "closing-letter",
+      "style": "tactile",
+      "texts": {
+        "heading": "",
+        "body": "Hi panibagong letter ko nanaman ito sayu. First of all, thank you nicole. Hindi ka man aware, pero your presence, f2f man or online, really brightens my day. 2026 was rough, daming nangyare, pero I know that I always have you and you are there for me, and sapat na yun para saakin. Kaya man mabilang sa mga kamay ang mga dates natin, pero we always cherish and enjoy our time together. I love you, and i will treasure every greeting, hug, kiss, story, date, and time we share together. Just know that I will always be here for you. Alam kong alam mong lab na lab kita hehe. ",
+        "signoff": ""
+      },
+      "photos": [],
+      "stationery": "lined"
+    },
+    {
+      "id": "page-back-cover",
+      "template": "back-cover",
+      "style": "clean",
+      "texts": {
+        "note": ""
+      },
+      "photos": []
+    }
+  ]
+}

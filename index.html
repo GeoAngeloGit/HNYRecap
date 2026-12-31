@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Scrapbook Album</title>
+  <link rel="icon" href="data:," />
+
+  <!-- Google Fonts with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/book.css" />
+  <link rel="stylesheet" href="css/templates.css" />
+  <link rel="stylesheet" href="css/toolbar.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Main Flipbook Stage -->
+    <main class="stage-wrapper" id="stage-wrapper">
+      <button
+        type="button"
+        class="stage-nav-btn stage-nav-prev"
+        id="stage-nav-prev"
+        aria-label="Previous page"
+        title="Previous page (Left Arrow)"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="zoom-viewport" id="zoom-viewport">
+        <div class="zoom-layer" id="zoom-layer">
+          <div class="flipbook-mount" id="flipbook-mount"></div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="stage-nav-btn stage-nav-next"
+        id="stage-nav-next"
+        aria-label="Next page"
+        title="Next page (Right Arrow)"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </main>
+
+    <!-- In-Browser Visual Layout Editor Drawer -->
+    <aside class="editor-drawer" id="editor-drawer" aria-label="Layout Editor">
+      <div class="editor-header">
+        <div class="editor-title-wrap">
+          <h2 class="editor-title">Layout Editor</h2>
+          <span class="editor-subtitle">Click any page or photo slot to edit</span>
+        </div>
+        <button type="button" class="editor-close-btn" id="editor-close-btn" aria-label="Close editor" title="Exit Edit Mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="16" height="16">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="editor-page-switcher" id="editor-page-switcher"></div>
+
+      <div class="editor-tabs" id="editor-tabs" role="tablist">
+        <button type="button" class="editor-tab is-active" data-tab="page" role="tab">Page &amp; Text</button>
+        <button type="button" class="editor-tab" data-tab="photos" role="tab">Photos</button>
+        <button type="button" class="editor-tab" data-tab="pages" role="tab">All Pages</button>
+      </div>
+
+      <div class="editor-body" id="editor-body"></div>
+
+      <div class="editor-footer">
+        <div class="editor-footer-actions">
+          <button type="button" class="ed-btn-primary" id="btn-export-json">Export pages.json</button>
+          <button type="button" class="ed-btn-secondary" id="btn-reset-draft">Reset</button>
+        </div>
+        <div class="editor-draft-status" id="editor-draft-status">Draft auto-saves locally in browser</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Thumbnail Strip Drawer -->
+  <section class="thumb-drawer" id="thumb-drawer" aria-label="Page thumbnails">
+    <div class="thumb-drawer-header">
+      <span class="thumb-drawer-title">All Spreads</span>
+      <button type="button" class="ed-mini-btn" id="thumb-drawer-close" aria-label="Close thumbnails">Close</button>
+    </div>
+    <div class="thumb-strip" id="thumb-strip"></div>
+  </section>
+
+  <!-- Audio Controls Popover -->
+  <section class="audio-popover" id="audio-popover" aria-label="Audio controls">
+    <div class="audio-row">
+      <div>
+        <div class="audio-label">Page-Flip Sound</div>
+        <div class="audio-sub">Soft paper rustle</div>
+      </div>
+      <input type="checkbox" id="audio-sfx-toggle" checked aria-label="Toggle page-flip sound" />
+    </div>
+
+    <div class="audio-row">
+      <div>
+        <div class="audio-label">Background Music</div>
+        <div class="audio-sub">assets/audio/background.mp3</div>
+      </div>
+      <button type="button" class="ed-mini-btn" id="audio-music-toggle">Play</button>
+    </div>
+
+    <div class="audio-volume-row">
+      <span class="audio-sub">Vol</span>
+      <input type="range" id="audio-music-volume" min="0" max="1" step="0.05" value="0.45" aria-label="Music volume" />
+    </div>
+
+    <div class="audio-status-note" id="audio-status-note" role="status"></div>
+  </section>
+
+  <!-- Heyzine-Style Floating Bottom Toolbar -->
+  <nav class="viewer-toolbar" aria-label="Flipbook viewer controls">
+    <div class="tb-group">
+      <button type="button" class="tb-btn" id="tb-prev" aria-label="Previous page" title="Previous page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="tb-progress-wrap">
+        <input type="range" class="tb-slider" id="tb-slider" min="0" max="13" value="0" aria-label="Jump to page" />
+        <span class="tb-page-counter" id="tb-page-counter">1 / 14</span>
+      </div>
+
+      <button type="button" class="tb-btn" id="tb-next" aria-label="Next page" title="Next page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <span class="tb-divider" aria-hidden="true"></span>
+
+    <div class="tb-group">
+      <button type="button" class="tb-btn" id="tb-thumbs" aria-label="Thumbnails" title="All spreads">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+      </button>
+
+      <button type="button" class="tb-btn" id="tb-zoom-out" aria-label="Zoom out" title="Zoom out" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <line x1="8" y1="11" x2="14" y2="11"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="tb-btn tb-zoom-label" id="tb-zoom-reset" title="Reset zoom to 100%">
+        <span id="tb-zoom-label">100%</span>
+      </button>
+
+      <button type="button" class="tb-btn" id="tb-zoom-in" aria-label="Zoom in" title="Zoom in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <line x1="11" y1="8" x2="11" y2="14"></line>
+          <line x1="8" y1="11" x2="14" y2="11"></line>
+        </svg>
+      </button>
+    </div>
+
+    <span class="tb-divider" aria-hidden="true"></span>
+
+    <div class="tb-group">
+      <button type="button" class="tb-btn" id="tb-audio" aria-label="Audio settings" title="Audio & Music">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="tb-btn" id="tb-fullscreen" aria-label="Fullscreen" title="Toggle fullscreen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="tb-btn tb-btn-edit" id="tb-edit" aria-pressed="false" title="Toggle Layout Editor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span>Edit</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

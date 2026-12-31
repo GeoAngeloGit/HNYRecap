@@ -1,0 +1,14 @@
+{
+  "name": "hny-scrapbook-flipbook",
+  "version": "1.0.0",
+  "description": "Warm tactile scrapbook flipbook web app with StPageFlip and visual Layout Editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs"
+  },
+  "dependencies": {
+    "page-flip": "^2.0.7"
+  }
+}

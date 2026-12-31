@@ -1,0 +1,199 @@
+.stage-wrapper {
+  position: relative;
+  flex: 1 1 auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: padding-right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 20px 24px calc(var(--toolbar-height) + 34px);
+}
+
+body.edit-mode .stage-wrapper {
+  padding-right: calc(var(--editor-width) + 24px);
+}
+
+@media (max-width: 1024px) {
+  body.edit-mode .stage-wrapper {
+    padding-right: 24px;
+  }
+}
+
+.zoom-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.zoom-viewport.is-zoomed {
+  cursor: grab;
+}
+
+.zoom-viewport.is-zoomed.is-panning {
+  cursor: grabbing;
+}
+
+.zoom-viewport.is-zoomed .flipbook-mount {
+  pointer-events: none;
+}
+
+.zoom-layer {
+  transform-origin: center center;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom-viewport.is-panning .zoom-layer {
+  transition: none;
+}
+
+.flipbook-mount {
+  position: relative;
+  filter: drop-shadow(0 20px 38px rgba(46, 36, 25, 0.22));
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* StPageFlip parent container */
+.stf__parent {
+  margin: 0 auto;
+}
+
+.stf__block {
+  overflow: visible !important;
+}
+
+/* Individual scrapbook page */
+.scrapbook-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--paper-white);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink-primary);
+}
+
+/* Subtle paper grain across every page */
+.scrapbook-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+/* Soft center-gutter spine shadow (applied by StPageFlip --left / --right classes) */
+.scrapbook-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.scrapbook-page.--left::after {
+  box-shadow:
+    inset -18px 0 26px -14px rgba(46, 36, 25, 0.2),
+    inset -2px 0 4px -1px rgba(46, 36, 25, 0.12),
+    inset 1px 0 0 rgba(255, 255, 255, 0.6);
+}
+
+.scrapbook-page.--right::after {
+  box-shadow:
+    inset 18px 0 26px -14px rgba(46, 36, 25, 0.2),
+    inset 2px 0 4px -1px rgba(46, 36, 25, 0.12),
+    inset -1px 0 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Cover & Back Cover styling */
+.scrapbook-page.is-hard-cover {
+  background-color: var(--paper-cover);
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(220, 206, 186, 0.22) 100%);
+}
+
+.scrapbook-page.is-hard-cover::after {
+  box-shadow:
+    inset 0 0 0 1px rgba(140, 125, 107, 0.22),
+    inset 10px 0 18px -12px rgba(46, 36, 25, 0.18),
+    inset -2px 0 6px rgba(255, 255, 255, 0.55);
+}
+
+/* Edit Mode active page highlight */
+body.edit-mode .scrapbook-page.is-selected-page {
+  box-shadow: inset 0 0 0 2.5px var(--accent);
+}
+
+/* Side click navigation zones (subtle arrows on desktop hover) */
+.stage-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-glass);
+  backdrop-filter: blur(8px);
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(46, 36, 25, 0.1);
+  opacity: 0.72;
+  transition: opacity 0.2s, transform 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.stage-nav-btn:hover:not(:disabled) {
+  opacity: 1;
+  background: #ffffff;
+  color: var(--accent);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.stage-nav-btn:disabled {
+  opacity: 0.18;
+  cursor: default;
+}
+
+.stage-nav-prev {
+  left: 16px;
+}
+
+.stage-nav-next {
+  right: 16px;
+}
+
+body.edit-mode .stage-nav-next {
+  right: calc(var(--editor-width) + 16px);
+}
+
+@media (max-width: 1024px) {
+  body.edit-mode .stage-nav-next {
+    right: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .stage-wrapper {
+    padding: 12px 12px calc(var(--toolbar-height) + 26px);
+  }
+  .stage-nav-btn {
+    display: none;
+  }
+}
